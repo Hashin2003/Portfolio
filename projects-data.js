@@ -1,10 +1,21 @@
-// All project case-study content lives here, separate from index.html.
-// Modals are built on demand in script.js — this keeps the initial DOM small
-// and makes it trivial to add/edit a project without touching markup.
+// All project content lives here — the single source of truth.
+// script.js builds the project cards (home + projects page) and each
+// project's case-study page (project.html?id=<key>) from these entries.
+// To add a project, add one entry; no HTML changes needed.
+//
+// category: "work" | "university" | "personal"   order: sort position
+// featured: shown on the home page               icon:  inner SVG markup (24×24)
+// summary:  card text                            cover: optional card image
+//           (defaults to the first gallery image or the video poster)
 
 const PROJECTS = {
 
-  "modal-aqm": {
+  "aqm": {
+    category: "work",
+    order: 1,
+    featured: false,
+    summary: "Developed C++ software for e-paper displays and carried out regular maintenance of AQM devices during internship at C3 Labs.",
+    icon: '<path d="M3 13a9 9 0 0118 0M3 13v6a2 2 0 002 2h2v-8H3zm14 0v8h2a2 2 0 002-2v-6h-4z"/>',
     title: "Air Quality Monitoring (AQM) Devices",
     type: "Work-Related · Internship",
     year: "2024 – 2025",
@@ -17,7 +28,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-ble": {
+  "ble": {
+    category: "work",
+    order: 2,
+    featured: false,
+    summary: "Implemented BLE-based self-payment systems enabling secure QR code scanning for seamless transaction processing.",
+    icon: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 7h4"/>',
     title: "QR Code Scanning — BLE Self-Payment System",
     type: "Work-Related · Internship",
     year: "2024 – 2025",
@@ -30,7 +46,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-bpe": {
+  "bpe": {
+    category: "work",
+    order: 3,
+    featured: true,
+    summary: "Built from scratch: PLC-controlled folding mechanism replacing manual labour, including pneumatics, HMI, and full commissioning at Ansell Lanka.",
+    icon: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/>',
     title: "Automation of BPE Folding Machine",
     type: "Work-Related · Industrial Automation",
     year: "2025 – 2026",
@@ -71,7 +92,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-reverse": {
+  "reverse": {
+    category: "work",
+    order: 4,
+    featured: false,
+    summary: "Reverse-engineered a Ven Pack machine frame and linear actuator setup to generate accurate CAD profiles and select component motors.",
+    icon: '<path d="M21 12a9 9 0 11-3-6.7M21 4v6h-6"/>',
     title: "Reverse Engineering of Industrial Components and Systems",
     type: "Work-Related · Mechanical Design",
     year: "2025 – 2026",
@@ -106,7 +132,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-dobot": {
+  "dobot": {
+    category: "work",
+    order: 5,
+    featured: true,
+    summary: "Programmed an industrial cobot for pick-and-place tray tasks with coordinated PLC data register control and full commissioning.",
+    icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M2 12h4M18 12h4"/>',
     title: "Cobot Programming — DOBOT CR12A",
     type: "Work-Related · Robotics",
     year: "2025 – 2026",
@@ -130,7 +161,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-karto-slam": {
+  "karto-slam": {
+    category: "university",
+    order: 10,
+    featured: true,
+    summary: "Graph-based SLAM implementation on a TurtleBot4 in Gazebo — scan matching, pose-graph optimisation, loop closure, and Nav2 path planning.",
+    icon: '<circle cx="12" cy="12" r="3"/><path d="M3 12h3M18 12h3M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
     title: "Karto SLAM & Autonomous Navigation — ROS 2",
     type: "University · Autonomous Robotics",
     year: "2025",
@@ -170,7 +206,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-robocar": {
+  "robocar": {
+    category: "university",
+    order: 6,
+    featured: false,
+    summary: "Designed a dual-mode robotic car with autonomous maze navigation using ESP32-CAM and manual Bluetooth control via HC-05.",
+    icon: '<rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/>',
     title: "Microcontroller Project — Dual-Mode Robotic Car",
     type: "University · Microcontroller Coursework",
     year: "2025",
@@ -201,7 +242,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-linefollow": {
+  "linefollow": {
+    category: "university",
+    order: 7,
+    featured: false,
+    summary: "Arduino Nano based tracking cart using analog PWM circuits and a custom Python GUI for real-time sensor plotting.",
+    icon: '<path d="M3 17l6-6 4 4 8-8"/>',
     title: "Line-Following Cart",
     type: "University · Control Systems",
     year: "2025",
@@ -223,7 +269,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-crazy-machine": {
+  "crazy-machine": {
+    category: "university",
+    order: 8,
+    featured: true,
+    summary: "Fully automated electromechanical system transporting a steel ball through a multi-stage sequence, controlled by a VHDL FSM on an Altera FPGA.",
+    icon: '<path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
     title: "Advanced Digital Design — Automated Crazy Machine",
     type: "University · Advanced Digital Design",
     year: "2025",
@@ -270,7 +321,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-avms": {
+  "avms": {
+    category: "university",
+    order: 9,
+    featured: false,
+    summary: "Used data structures and algorithms in Python to build a management system for autonomous vehicle tracking and routing.",
+    icon: '<path d="M4 17l5-5 4 4 7-7M4 17h16"/>',
     title: "Autonomous Vehicle Management System",
     type: "University · Software / Algorithms",
     year: "2024",
@@ -283,7 +339,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-robot-manipulation": {
+  "robot-manipulation": {
+    category: "university",
+    order: 11,
+    featured: false,
+    summary: "MXEN3005 Design Project — ROS 2 workspace for a Dobot robotic arm with custom kinematics, point-to-point motion actions, a pick-and-place service, and keyboard teleoperation.",
+    icon: '<path d="M12 6V2M12 2l3 3M12 2L9 5"/><rect x="6" y="10" width="12" height="10" rx="2"/><circle cx="10" cy="15" r="1"/><circle cx="14" cy="15" r="1"/>',
     title: "Robot Manipulation — ROS 2 Dobot Control",
     type: "University · Robotics / ROS 2 (MXEN3005 Design Project)",
     year: "2026",
@@ -314,7 +375,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-road": {
+  "road": {
+    category: "university",
+    order: 12,
+    featured: false,
+    summary: "First-year project designing solutions for Saibai Island muddy roads as requested by Australian engineers.",
+    icon: '<path d="M4 21l4-14h8l4 14M9 13h6"/>',
     title: "Road Structure Solution",
     type: "University · First-Year Engineering",
     year: "2023",
@@ -330,7 +396,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-scada": {
+  "scada": {
+    category: "personal",
+    order: 13,
+    featured: false,
+    summary: "Automated a chemical treatment process system running sequence loops from WinCC SCADA and hardware panels.",
+    icon: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',
     title: "PLC Project Involving SCADA",
     type: "Personal · Industrial Automation",
     year: "2024",
@@ -349,7 +420,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-elevator": {
+  "elevator": {
+    category: "personal",
+    order: 14,
+    featured: false,
+    summary: "Automated a physical 3-level scale elevator using precise sequential execution logic triggered by terminal pushbuttons.",
+    icon: '<rect x="6" y="2" width="12" height="20" rx="1"/><path d="M9 22V2M15 22V2"/>',
     title: "3-Level Elevator Model",
     type: "Personal · PLC / Automation",
     year: "2024",
@@ -369,7 +445,12 @@ const PROJECTS = {
     `
   },
 
-  "modal-obstacle": {
+  "obstacle": {
+    category: "personal",
+    order: 15,
+    featured: false,
+    summary: "Arduino-based obstacle-avoiding vehicle using ultrasonic sensors for detection and PID control for stable motor navigation.",
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
     title: "Obstacle Avoiding Vehicle",
     type: "Personal · Robotics",
     year: "2023",
