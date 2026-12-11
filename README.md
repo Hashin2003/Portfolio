@@ -2,24 +2,26 @@
 
 Personal engineering portfolio site for Hashin Gayasha Maharambage, a Mechatronics Engineering student at Curtin University Colombo. Showcases work-related, university, and personal projects spanning embedded systems, PLC/industrial automation, robotics, and mechanical design.
 
-A static multi-page site — no build step, no framework, no npm install. HTML, CSS and vanilla JavaScript, with animation libraries loaded from a CDN.
+A static multi-page site — no build step, no framework, no npm install. HTML, CSS and vanilla JavaScript.
+
+Design language: an "engineering notebook" — warm paper background, near-black ink, a single engineering-orange accent, Instrument Serif headlines over Geist body text, thin rules and "Fig. 01" captions. Light is the default; the header button switches to dark and the choice is remembered.
 
 ## Pages
 
 | Page | Content |
 |---|---|
-| `index.html` | Home — hero (animated name, rotating role line, globe canvas, 3D portrait), stats, about teaser, pinned horizontal featured-projects track, skills marquee, CTA. |
-| `about.html` | Bio, experience and education timelines, skills, achievements. |
+| `index.html` | Home — hero with portrait (optional 3D view), quick facts, selected work (featured projects as alternating rows), about teaser, contact CTA. |
+| `about.html` | Bio, experience, education, skills, recognition. |
 | `projects.html` | Filterable grid of every project (`?filter=work\|university\|personal`). |
 | `project.html` | Case-study page for one project, rendered from data: `project.html?id=<key>` (e.g. `?id=bpe`). |
-| `contact.html` | Contact cards, copy-email button, CV download. |
+| `contact.html` | Contact list (email with copy button, phone, LinkedIn, GitHub, CV). |
 
 ## Files
 
 | File / Folder | Purpose |
 |---|---|
-| `styles.css` | All styling: theme tokens (dark default, light alternate), components, page sections, responsive breakpoints, reduced-motion rules, view-transition styles. |
-| `script.js` | Shared header/footer (injected into `#site-header` / `#site-footer` on every page), theme toggle, mobile nav, project cards + detail page rendering, lightbox, and all motion (GSAP, Lenis smooth scroll, custom cursor, page transitions, globe canvas, 3D portrait). |
+| `styles.css` | All styling: theme tokens (light "paper" default, dark alternate), components, page sections, responsive breakpoints (1024 / 860 / 640px), reduced-motion rules, view-transition styles. |
+| `script.js` | Shared header, mobile menu and footer (injected into `#site-header` / `#site-footer` on every page), theme toggle, project rows/cards + detail page rendering, filters, lightbox, scroll reveals, Lenis smooth scroll, and the 3D portrait. |
 | `projects-data.js` | **Single source of truth for projects** — card metadata and the full case study for each one. |
 | `Projects/` | Images, videos and documents referenced by `projects-data.js` (one subfolder per project). |
 | `resume.pdf` | Downloadable résumé. |
@@ -45,13 +47,16 @@ Cards, counts, the featured row and the detail page all update automatically.
 
 ## Motion
 
-- GSAP 3.13 (ScrollTrigger, SplitText, ScrambleText, Flip, DrawSVG) and Lenis are loaded from jsdelivr with pinned versions. If the CDN is unreachable the site still renders — hidden "before" states are only ever set by JavaScript.
-- Page transitions use native cross-document View Transitions (Chrome/Edge/Safari 18); other browsers get a GSAP wipe.
-- `prefers-reduced-motion` disables smooth scroll, the cursor, pinning, canvases and the 3D portrait; content shows immediately.
+Motion is deliberately quiet so text stays easy to read:
+
+- Elements marked `data-reveal` fade up as they scroll into view (CSS transitions, triggered by an IntersectionObserver in `script.js`). If `script.js` doesn't run within 4 seconds, a fallback in each page's `<head>` shows everything.
+- Lenis smooth scrolling (pinned version from jsdelivr) loads after the site script, so a slow CDN never delays the page.
+- Page transitions use native cross-document View Transitions (Chrome/Edge/Safari 18); other browsers simply navigate.
+- `prefers-reduced-motion` turns off reveals, smooth scroll, transitions and the 3D portrait.
 
 ### 3D portrait (experimental)
 
-The hero photo is rebuilt as a Three.js point cloud (`three@0.160.0`, loaded on demand on the home page only). Switch with the 2D/3D chip on the portrait or `index.html?portrait=flat` / `?portrait=3d` (remembered in localStorage). It falls back to the flat image without WebGL, on reduced motion, and on screens narrower than 700px.
+The hero photo can be rebuilt as a Three.js point cloud (`three@0.160.0`, loaded only when asked for). It is off by default: the "3D view" button under the portrait, or `index.html?portrait=3d` / `?portrait=flat`, switches it (remembered in localStorage). The button is hidden without WebGL, on reduced motion, and on very low-end devices.
 
 ## Large videos
 
