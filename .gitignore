@@ -1,3 +1,6 @@
 # Large video files (>100 MB) — host externally (Drive/YouTube) instead
 Projects/Dual mode robotic car/Demo.mp4
 Projects/Karto slam/*.mp4
+
+# Local editor / assistant settings
+.claude/

@@ -64,6 +64,17 @@ The hero photo can be rebuilt as a Three.js point cloud (`three@0.160.0`, loaded
 
 `Projects/Dual mode robotic car/Demo.mp4` and `Projects/Karto slam/*.mp4` are over GitHub's 100 MB limit and are git-ignored; those projects link to Google Drive instead.
 
+## Publishing
+
+Work on the `main` branch only. Every push to `main` goes live automatically:
+
+1. The **Publish site** workflow (`.github/workflows/publish.yml`) copies `main` to `master`.
+2. GitHub Pages rebuilds from `master` and serves it at https://hashin2003.github.io/Portfolio/ about a minute later.
+
+Don't commit to `master` directly; the workflow overwrites it on the next push. `.nojekyll` tells Pages to serve the files as they are, without a Jekyll build.
+
+GitHub Pages lets browsers cache pages for up to 10 minutes, so right after a push a browser that visited recently may show the previous version until it reloads (Ctrl+F5 forces it).
+
 ## Running locally
 
 Serve the folder statically (the 3D portrait needs http://, not file://):
