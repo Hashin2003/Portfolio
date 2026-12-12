@@ -375,6 +375,57 @@ const PROJECTS = {
     `
   },
 
+  "sorting-system": {
+    category: "university",
+    order: 11.5,
+    featured: false,
+    summary: "PLC ladder program, CODESYS HMI and a Factory I/O 3D SCADA model, linked over Modbus TCP, that sort bars by colour and length on a simulated conveyor.",
+    icon: '<path d="M3 16h18M5 16l2-4h10l2 4M8 12V8h8v4M7 20h2M15 20h2"/>',
+    cover: "Projects/Sorting%20system/factory-io-scene.jpg",
+    title: "PLC & SCADA Sorting System",
+    type: "University · Industrial Automation (MXEN3002)",
+    year: "2026",
+    tech: ["CODESYS V3.5", "Ladder Diagram (IEC 61131-3)", "Factory I/O", "Modbus TCP", "CODESYS Visualisation"],
+    repo: { label: "Coursework report" },
+    media: {
+      images: [
+        { src: "Projects/Sorting%20system/factory-io-scene.jpg", alt: "Factory I/O scene with an emitter, conveyor, diffuse sensors, two pivot-arm sorters, chutes and a control panel", caption: "Factory I/O 3D SCADA Scene" },
+        { src: "Projects/Sorting%20system/line-layout.png", alt: "Side-view diagram of the sorting line: feeder, colour sensor, metal detectors MD1 and MD2, ejectors 2A and 2B, and three containers", caption: "Sorting Line Layout" },
+        { src: "Projects/Sorting%20system/codesys-hmi.jpg", alt: "CODESYS operator screen with Auto, Start, Stop and Reset buttons, emergency stop, status lamps and four bar counters", caption: "CODESYS HMI" },
+        { src: "Projects/Sorting%20system/scada-hmi-counts.jpg", alt: "Factory I/O panel displays and the CODESYS HMI showing the same counts: 12 detected, 4 short, 8 long, 10 other", caption: "SCADA and HMI Showing Matching Counts" },
+        { src: "Projects/Sorting%20system/counter-rungs.png", alt: "Ladder rungs 23 to 26 online, showing the four count-up counters for red, short, long and other bars", caption: "Counter Rungs (Online)" }
+      ],
+      video: { url: "https://drive.google.com/file/d/1xPSwwFJ105lF2OaOQxdr8cVo5TruBW-Y/view?usp=sharing", poster: "Projects/Sorting%20system/factory-io-scene.jpg", title: "integrated simulation demo video" }
+    },
+    body: `
+      <h4>Project Overview</h4>
+      <p>Developed the PLC program, operator screen and a 3D SCADA model for a conveyor that separates short red bars, long red bars and all other parts into three containers. Everything was commissioned virtually: a CODESYS soft PLC running against a Factory I/O plant.</p>
+
+      <h4>Control Design</h4>
+      <ul>
+        <li>Used object-oriented analysis to split the machine into four reusable function blocks: <code>FB_Cylinder</code>, <code>FB_Ejector</code>, <code>FB_ColorDetect</code> and <code>FB_LengthDetect</code>.</li>
+        <li>Drew the control panel, sorting cycle and each block as finite state machines first, then mapped every state to a set/reset coil or timer and every transition to one ladder rung.</li>
+        <li>Used timed sequencing in place of cylinder position sensors, with a 15 s watchdog so a stalled cycle always ends.</li>
+        <li>Built AUTO / START / STOP / RESET modes and a latching emergency stop that needs RESET after release, following ISO 13850.</li>
+      </ul>
+
+      <h4>HMI &amp; SCADA Integration</h4>
+      <ul>
+        <li>Built the operator screen in CODESYS Visualisation with mode buttons, status lamps and live counters.</li>
+        <li>Modelled the line in Factory I/O with stand-ins for the colour sensor, metal detectors and ejectors, plus its own control panel and counter displays.</li>
+        <li>Linked the soft PLC and Factory I/O over Modbus TCP, with CODESYS as the server on port 502.</li>
+      </ul>
+
+      <h4>Key Outcomes</h4>
+      <ul>
+        <li>Passed all ten simulation test scenarios, including stop mid-cycle, emergency stop and watchdog cases.</li>
+        <li>Redesigned the counters to count outcomes (ejector <em>Done</em> pulses) rather than detections, so each bar is counted exactly once.</li>
+        <li>Fixed an emergency stop that did not latch and a Modbus map with its input and output areas reversed.</li>
+        <li>The Factory I/O displays and the HMI showed identical live counts throughout integrated runs.</li>
+      </ul>
+    `
+  },
+
   "road": {
     category: "university",
     order: 12,
