@@ -1,49 +1,75 @@
-# Portfolio
+# Portfolio — Hashin Gayasha Maharambage
 
-Personal engineering portfolio website for **Hashin Gayasha Maharambage** — a Mechatronics Engineering undergraduate at Curtin Colombo, showcasing experience, projects, and skills across industrial automation, PLC/SCADA, FPGA, robotics, and embedded systems.
+Personal engineering portfolio site for Hashin Gayasha Maharambage, a Mechatronics Engineering student at Curtin University Colombo. Showcases work-related, university, and personal projects spanning embedded systems, PLC/industrial automation, robotics, and mechanical design.
 
-🔗 **Live site:** [hashin2003.github.io/Portfolio](https://hashin2003.github.io/Portfolio/)
+🔗 **Live site:** [hashin2003.github.io/Portfolio](https://hashin2003.github.io/Portfolio/) (hosted with GitHub Pages)
 
-## Sections
+A static multi-page site — no build step, no framework, no npm install. HTML, CSS and vanilla JavaScript.
 
-- **About** — introduction and background
-- **Experience** — relevant work/industry experience
-- **Projects** — engineering and software projects
-- **Skills** — technical skills and tools
-- **Education** — academic background
-- **Achievements** — awards and recognitions
-- **Contact** — ways to get in touch
+Design language: an "engineering notebook" — warm paper background, near-black ink, a single engineering-orange accent, Instrument Serif headlines over Geist body text, thin rules and "Fig. 01" captions. Light is the default; the header button switches to dark and the choice is remembered.
 
-## Built With
+## Pages
 
-- HTML5, CSS3, JavaScript (vanilla)
-- Google Fonts (Sora, Inter, JetBrains Mono)
-- Hosted with [GitHub Pages](https://pages.github.com/)
-
-## Project Structure
-
-| File | Description |
+| Page | Content |
 |---|---|
-| `index.html` | Main page markup and content structure. |
-| `styles.css` | Site styling, including light/dark theme support. |
-| `script.js` | Interactivity — navigation, theme toggle, etc. |
-| `projects-data.js` | Project data rendered into the Projects section. |
+| `index.html` | Home — hero with portrait (optional 3D view), quick facts, selected work (featured projects as alternating rows), about teaser, contact CTA. |
+| `about.html` | Bio, experience, education, skills, recognition. |
+| `projects.html` | Filterable grid of every project (`?filter=work\|university\|personal`). |
+| `project.html` | Case-study page for one project, rendered from data: `project.html?id=<key>` (e.g. `?id=bpe`). |
+| `contact.html` | Contact list (email with copy button, phone, LinkedIn, GitHub, CV). |
+
+## Files
+
+| File / Folder | Purpose |
+|---|---|
+| `styles.css` | All styling: theme tokens (light "paper" default, dark alternate), components, page sections, responsive breakpoints (1024 / 860 / 640px), reduced-motion rules, view-transition styles. |
+| `script.js` | Shared header, mobile menu and footer (injected into `#site-header` / `#site-footer` on every page), theme toggle, project rows/cards + detail page rendering, filters, lightbox, scroll reveals, Lenis smooth scroll, and the 3D portrait. |
+| `projects-data.js` | **Single source of truth for projects** — card metadata and the full case study for each one. |
+| `Projects/` | Images, videos and documents referenced by `projects-data.js` (one subfolder per project). |
 | `resume.pdf` | Downloadable résumé. |
-| `563A6831.JPG` | Profile/portfolio image. |
+| `563A6831.JPG` | Portrait (hero, About page, and the 3D point-cloud portrait). |
 
-## Running Locally
+## Adding or editing a project
 
-Clone the repo and open `index.html` in a browser — no build step required:
+Edit only `projects-data.js`. Each entry is keyed by an id (used in `project.html?id=<id>`):
 
-```bash
-git clone https://github.com/Hashin2003/Portfolio.git
-cd Portfolio
+```js
+"my-project": {
+  category: "university",        // "work" | "university" | "personal" — drives the filter
+  order: 16,                     // position in the grid and prev/next order
+  featured: false,               // true = also shown on the home page
+  summary: "One-line card text.",
+  icon: '<path d="..."/>',       // inner SVG markup (24×24), used when there's no image
+  cover: "Projects/...jpg",      // optional; defaults to the first gallery image / video poster
+  title, type, year, tech: [...], repo: {...}, media: {...}, body: `...html...`
+}
 ```
 
-Then open `index.html` directly, or serve it locally:
+Cards, counts, the featured row and the detail page all update automatically.
 
-```bash
+## Motion
+
+Motion is deliberately quiet so text stays easy to read:
+
+- Elements marked `data-reveal` fade up as they scroll into view (CSS transitions, triggered by an IntersectionObserver in `script.js`). If `script.js` doesn't run within 4 seconds, a fallback in each page's `<head>` shows everything.
+- Lenis smooth scrolling (pinned version from jsdelivr) loads after the site script, so a slow CDN never delays the page.
+- Page transitions use native cross-document View Transitions (Chrome/Edge/Safari 18); other browsers simply navigate.
+- `prefers-reduced-motion` turns off reveals, smooth scroll, transitions and the 3D portrait.
+
+### 3D portrait (experimental)
+
+The hero photo can be rebuilt as a Three.js point cloud (`three@0.160.0`, loaded only when asked for). It is off by default: the "3D view" button under the portrait, or `index.html?portrait=3d` / `?portrait=flat`, switches it (remembered in localStorage). The button is hidden without WebGL, on reduced motion, and on very low-end devices.
+
+## Large videos
+
+`Projects/Dual mode robotic car/Demo.mp4` and `Projects/Karto slam/*.mp4` are over GitHub's 100 MB limit and are git-ignored; those projects link to Google Drive instead.
+
+## Running locally
+
+Serve the folder statically (the 3D portrait needs http://, not file://):
+
+```
 python -m http.server 8000
 ```
 
-and visit `http://localhost:8000`.
+then open `http://localhost:8000`.

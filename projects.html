@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Projects — Hashin Gayasha Maharambage</title>
+<meta name="description" content="Work-related, university and personal engineering projects: PLC automation, robotics, FPGA, embedded systems and mechanical design.">
+<meta property="og:title" content="Projects — Hashin Gayasha Maharambage">
+<meta property="og:description" content="Work-related, university and personal engineering projects: PLC automation, robotics, FPGA, embedded systems and mechanical design.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181A'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23D9481A'/%3E%3C/svg%3E">
+<script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("nb-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!d.classList.contains("ready"))d.classList.remove("js")},4000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="projects-data.js"></script>
+<script defer src="script.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body data-page="projects">
+
+<div id="site-header"></div>
+
+<main id="main">
+<section class="page-head wrap">
+    <span class="fig" data-reveal>Index</span>
+    <h1 class="page-title" data-reveal>Projects</h1>
+    <p class="page-intro" data-reveal><span data-project-count>16</span> projects from industry internships, university coursework and personal builds: PLC automation, robotics, FPGA, embedded systems and mechanical design.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="filters" role="tablist" aria-label="Filter projects" data-reveal>
+      <button class="filter active" type="button" role="tab" aria-selected="true" data-filter="all">All<span class="count"></span></button>
+      <button class="filter" type="button" role="tab" aria-selected="false" data-filter="work">Work<span class="count"></span></button>
+      <button class="filter" type="button" role="tab" aria-selected="false" data-filter="university">University<span class="count"></span></button>
+      <button class="filter" type="button" role="tab" aria-selected="false" data-filter="personal">Personal<span class="count"></span></button>
+    </div>
+    <div class="project-grid" id="projectGrid">
+      <noscript><p>The project list needs JavaScript enabled.</p></noscript>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>
