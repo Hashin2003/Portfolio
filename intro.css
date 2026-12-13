@@ -1,0 +1,71 @@
+/* Home-page intro: "hold to power on" (toggled from the header) */
+.intro-on { overflow:hidden; }
+.intro-on .hero [data-reveal], .intro-on .hero [data-reveal].is-in { opacity:0; transform:translateY(22px); }
+
+.intro {
+  position:fixed; inset:0; z-index:var(--z-overlay); display:grid; grid-template-rows:auto 1fr auto;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
+    linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size:auto, 32px 32px, 32px 32px; background-position:center, -1px -1px, -1px -1px;
+  padding:0 var(--gutter) env(safe-area-inset-bottom);
+  transition:transform .9s cubic-bezier(.76,0,.24,1), border-radius .9s cubic-bezier(.76,0,.24,1);
+}
+.intro.is-leaving { transform:translateY(-100%); border-radius:0 0 40% 40% / 0 0 60px 60px; }
+.intro { display:none; }
+.intro-on .intro, .intro.is-leaving { display:grid; }
+.intro[hidden] { display:none; }
+
+.intro-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; height:var(--header-h); }
+.intro-brand { display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); white-space:nowrap; }
+.intro-step { color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+.intro-skip {
+  white-space:nowrap; flex-shrink:0;
+  display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; cursor:pointer;
+  font-family:var(--mono); font-size:.8125rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink); background:var(--card); border:1px solid var(--rule-2); border-radius:999px;
+  transition:border-color .2s, color .2s;
+}
+.intro-skip:hover { border-color:var(--accent); color:var(--accent-ink); }
+.intro-skip .ico { width:16px; height:16px; }
+
+.intro-center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:clamp(18px, 3vh, 28px); }
+.intro-label { white-space:nowrap; display:inline-flex; align-items:center; gap:10px; letter-spacing:.14em; text-transform:uppercase; }
+.intro-title { font-family:var(--serif); font-weight:400; font-size:clamp(2.6rem, 7vw, 5rem); line-height:1; letter-spacing:-.02em; }
+.intro-title em { color:var(--accent); }
+
+.intro-hold {
+  position:relative; width:clamp(168px, 26vw, 208px); aspect-ratio:1; border:0; padding:0; background:none;
+  cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none; border-radius:50%;
+}
+.intro-ring { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+.intro-ring circle { fill:none; }
+.ring-ticks { stroke:var(--rule-2); stroke-width:6; stroke-dasharray:1.5 8.55; }
+.ring-track { stroke:var(--rule); stroke-width:3; }
+.ring-fill { stroke:var(--accent); stroke-width:3; stroke-linecap:round; stroke-dasharray:527.8; stroke-dashoffset:527.8; }
+.intro-hold-inner {
+  position:absolute; inset:24px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  background:var(--card); border:1px solid var(--rule-2); box-shadow:var(--shadow);
+  transition:transform .3s var(--ease), background-color .3s, border-color .3s;
+}
+.intro-power { width:34px; height:34px; color:var(--ink); stroke-width:1.8; transition:color .3s; }
+.intro-hold:hover .intro-hold-inner { border-color:var(--accent); }
+.intro-hold.is-holding .intro-hold-inner { transform:scale(.95); }
+.intro-hold.is-holding .intro-power, .intro-hold.is-done .intro-power { color:var(--accent); }
+.intro-hold.is-done .intro-hold-inner { background:var(--accent); border-color:var(--accent); }
+.intro-hold.is-done .intro-power, .intro-hold.is-done .intro-pct { color:#fff; }
+.intro-hold.nudge { animation:introNudge .4s var(--ease); }
+@keyframes introNudge { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
+
+.intro-hint { color:var(--muted); font-size:.97rem; max-width:24em; }
+.intro-link { background:none; border:0; padding:0; cursor:pointer; color:var(--ink); font-weight:600; border-bottom:1.5px solid var(--accent); }
+.intro-foot { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 28px; padding-block:24px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; }
+
+@media (max-width: 640px) {
+  .intro-step { display:none; }
+  .intro-brand { font-size:.95rem; }
+  .intro-skip { padding:0 12px; letter-spacing:.06em; }
+  .intro-label { font-size:.72rem; letter-spacing:.08em; }
+  .intro-foot { gap:6px 18px; font-size:.75rem; }
+}

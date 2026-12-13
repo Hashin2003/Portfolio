@@ -4,3 +4,6 @@ Projects/Karto slam/*.mp4
 
 # Local editor / assistant settings
 .claude/
+
+# local photo review sheet
+_review/

@@ -10,16 +10,46 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181A'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23D9481A'/%3E%3C/svg%3E">
-<script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("nb-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!d.classList.contains("ready"))d.classList.remove("js")},4000)})(document.documentElement)</script>
+<script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("nb-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);if(localStorage.getItem("hm-intro")!=="off"&&!sessionStorage.getItem("hm-intro-seen"))d.classList.add("intro-on")}catch(e){}setTimeout(function(){if(!d.classList.contains("ready")){d.classList.remove("js");d.classList.remove("intro-on")}},4000)})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="intro.css">
 <script defer src="projects-data.js"></script>
+<script defer src="photos-data.js"></script>
 <script defer src="script.js"></script>
+<script defer src="intro.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
 <body data-page="home">
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" data-lenis-prevent>
+  <div class="intro-bar">
+    <span class="intro-brand"><span class="brand-mark" aria-hidden="true"></span>Hashin Maharambage</span>
+    <span class="intro-step fig" aria-hidden="true">00 — Power on</span>
+    <button class="intro-skip" type="button" data-intro-enter>Skip intro<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="intro-center">
+    <p class="intro-label fig"><span class="status-dot" aria-hidden="true"></span>Mechatronics engineer · portfolio</p>
+    <h1 class="intro-title" id="introTitle">Hold to <em>power on.</em></h1>
+    <button class="intro-hold" id="introHold" type="button" aria-describedby="introHint">
+      <svg class="intro-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-ticks" cx="100" cy="100" r="96"/>
+        <circle class="ring-track" cx="100" cy="100" r="84"/>
+        <circle class="ring-fill" cx="100" cy="100" r="84"/>
+      </svg>
+      <span class="intro-hold-inner">
+        <svg class="ico intro-power" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.6a8 8 0 1 0 11.4 0"/></svg>
+        <span class="intro-pct fig" aria-hidden="true">000%</span>
+      </span>
+      <span class="visually-hidden">Press and hold to enter the site</span>
+    </button>
+    <p class="intro-hint" id="introHint">Press and hold the button, or use <button class="intro-link" type="button" data-intro-enter>Enter site</button>.</p>
+  </div>
+  <div class="intro-foot fig" aria-hidden="true"><span>Automation</span><span>Robotics</span><span>Embedded</span><span>Mechanical</span></div>
+</div>
+
 
 <div id="site-header"></div>
 
@@ -46,6 +76,11 @@
         <div class="portrait-frame">
           <img src="563A6831.JPG" alt="Portrait of Hashin Maharambage in a dark suit" fetchpriority="high">
           <div class="portrait-3d" id="portrait3d" aria-hidden="true"></div>
+          <div class="hero-overlay" aria-hidden="true">
+            <span class="hero-overlay-status"><span class="status-dot"></span>Open to roles · 2026</span>
+            <span class="hero-overlay-name">Hashin<br>Maharambage</span>
+            <span class="hero-overlay-role">Mechatronics engineer · Photographer</span>
+          </div>
         </div>
         <figcaption class="portrait-caption">
           <span class="label"><span class="fig">Fig. 00</span>&nbsp; Hashin, Colombo</span>
@@ -62,25 +97,46 @@
       <div class="fact"><span class="fact-num" data-count>80.52<small>%</small></span><span class="fact-label">Course weighted average</span></div>
       <div class="fact"><span class="fact-num">4<small>th</small></span><span class="fact-label">Year of B.Eng (Hons)</span></div>
     </section>
+  </div>
 
+  <div class="marquee-wrap">
+    <div class="marquee" aria-label="Tools I work with">
+      <div class="marquee-track">
+        <ul class="marquee-group">
+          <li>PLC &amp; HMI</li><li>SCADA</li><li>CODESYS</li><li>ROS 2</li><li>Nav2</li><li>FPGA &amp; VHDL</li><li>SolidWorks</li><li>Embedded C/C++</li><li>Python</li><li>ESP32</li><li>Factory I/O</li><li>MATLAB / Simulink</li><li>Pneumatics</li><li>Modbus TCP</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
     <section class="section" aria-labelledby="workTitle">
       <div class="section-head" data-reveal>
         <span class="fig">§ 01</span>
         <h2 class="section-title" id="workTitle">Selected work</h2>
         <a class="link" href="projects.html">All <span data-project-count>16</span> projects<svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="work-list" id="workList"></div>
+      <div class="folder-grid" id="workList"></div>
       <div class="more-row" data-reveal><a class="btn btn-ghost" href="projects.html">Browse all projects<svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </section>
+
+    <section class="section" aria-labelledby="discTitle">
+      <div class="section-head" data-reveal>
+        <span class="fig">§ 02</span>
+        <h2 class="section-title" id="discTitle">What I work on</h2>
+        <a class="link" href="about.html#skills">Full skills list<svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="disc" id="disciplines" data-reveal></div>
     </section>
 
     <section class="section" aria-labelledby="aboutTitle">
       <div class="section-head" data-reveal>
-        <span class="fig">§ 02</span>
+        <span class="fig">§ 03</span>
         <h2 class="section-title" id="aboutTitle">About</h2>
         <a class="link" href="about.html">Experience &amp; skills<svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="teaser">
-        <p class="teaser-lead" data-reveal>Mechatronics undergraduate at <em>Curtin Colombo</em>, working across Python, C++, C, ladder logic, CAD and PCB design.</p>
+        <p class="teaser-lead" data-lit>Mechatronics undergraduate at <em>Curtin Colombo</em>, working across Python, C++, C, <em>ladder logic</em>, CAD and <em>PCB design</em>.</p>
         <div class="teaser-body" data-reveal>
           <p>I've worked as an Engineering Intern at Ansell Lanka, automating a folding machine from concept to commissioning, and as an R&amp;D Intern at C3 Labs on IoT devices and BLE payments.</p>
           <dl class="kv">
@@ -92,9 +148,25 @@
         </div>
       </div>
     </section>
+  </div>
 
+  <section class="photo-teaser" aria-labelledby="photoTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="fig">§ 04</span>
+        <h2 class="section-title" id="photoTitle">Also behind the <em>camera</em></h2>
+        <a class="link" href="photography.html">See the photography<svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="section-intro">Birds, hill country and small things, plus event coverage for <a class="link" href="https://lightlinelk.vercel.app/" target="_blank" rel="noopener">LightLineLK</a>, the photography studio I co-founded.</p>
+      </div>
+    </div>
+    <a class="photo-strip-link" href="photography.html" aria-label="Open the photography page" data-reveal>
+      <ul class="photo-strip" id="photoStrip"></ul>
+    </a>
+  </section>
+
+  <div class="wrap">
     <section class="cta" aria-labelledby="ctaTitle">
-      <span class="fig" data-reveal>§ 03 — Contact</span>
+      <span class="fig" data-reveal>§ 05 — Contact</span>
       <h2 class="cta-title" id="ctaTitle" data-reveal>Let's build <em>something.</em></h2>
       <a class="cta-mail" href="mailto:hashingayasha.tc@gmail.com" data-reveal>hashingayasha.tc@gmail.com</a>
       <div class="cta-row" data-reveal>
