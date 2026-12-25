@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2A2C2E" stroke-width="1"/></pattern>
+    <radialGradient id="v" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1F2224"/><stop offset="1" stop-color="#121314"/></radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#v)"/>
+  <rect width="1200" height="800" fill="url(#g)" opacity=".6"/>
+  <!-- viewfinder corners -->
+  <g stroke="#EDEAE3" stroke-width="3" fill="none" opacity=".55">
+    <path d="M60 110V60H110M1090 60H1140V110M1140 690V740H1090M110 740H60V690"/>
+  </g>
+  <!-- HUD -->
+  <g font-size="22" fill="#EDEAE3">
+    <circle cx="96" cy="100" r="7" fill="#F0703F"/>
+    <text x="114" y="108" font-weight="600" letter-spacing="1">LIVE · SHOULDER ABDUCTION</text>
+    <text x="1104" y="108" text-anchor="end" font-family="Consolas, monospace" opacity=".7">10 fps · 95 ms</text>
+  </g>
+  <!-- trunk reference (vertical) -->
+  <line x1="600" y1="520" x2="600" y2="250" stroke="#EDEAE3" stroke-width="2" stroke-dasharray="8 8" opacity=".45"/>
+  <!-- skeleton -->
+  <g stroke="#EDEAE3" stroke-width="6" stroke-linecap="round" fill="none" opacity=".92">
+    <path d="M515 300L635 280"/>
+    <path d="M635 280L760 215L875 160"/>
+    <path d="M515 300L495 420L490 530"/>
+    <path d="M555 520L645 520"/>
+    <path d="M515 300L555 520M635 280L645 520"/>
+    <path d="M555 520L545 640L540 755M645 520L655 640L662 755"/>
+  </g>
+  <!-- trunk line (flagged) -->
+  <line x1="600" y1="520" x2="575" y2="290" stroke="#F0703F" stroke-width="7" stroke-linecap="round"/>
+  <!-- lean angle arc -->
+  <path d="M600 410A110 110 0 0 0 588 411" fill="none" stroke="#F0703F" stroke-width="3"/>
+  <!-- head -->
+  <circle cx="560" cy="215" r="40" fill="none" stroke="#EDEAE3" stroke-width="6" opacity=".92"/>
+  <!-- landmarks -->
+  <g fill="#121314" stroke="#EDEAE3" stroke-width="4">
+    <circle cx="515" cy="300" r="9"/><circle cx="760" cy="215" r="9"/><circle cx="875" cy="160" r="9"/>
+    <circle cx="495" cy="420" r="9"/><circle cx="490" cy="530" r="9"/>
+    <circle cx="555" cy="520" r="9"/><circle cx="645" cy="520" r="9"/>
+    <circle cx="545" cy="640" r="9"/><circle cx="655" cy="640" r="9"/>
+    <circle cx="540" cy="755" r="9"/><circle cx="662" cy="755" r="9"/>
+  </g>
+  <circle cx="635" cy="280" r="11" fill="#F0703F" stroke="#121314" stroke-width="3"/>
+  <!-- shoulder angle arc + label -->
+  <path d="M640 370A90 90 0 0 0 715 237" fill="none" stroke="#7FD1B9" stroke-width="4"/>
+  <g font-family="Consolas, monospace">
+    <rect x="700" y="300" width="150" height="56" rx="8" fill="#121314" stroke="#7FD1B9" stroke-width="2"/>
+    <text x="775" y="338" text-anchor="middle" font-size="30" fill="#7FD1B9" font-weight="700">118°</text>
+  </g>
+  <!-- flag chip -->
+  <g>
+    <rect x="250" y="360" width="210" height="56" rx="28" fill="#F0703F"/>
+    <text x="355" y="396" text-anchor="middle" font-size="24" font-weight="700" fill="#16181A">⚠ Trunk lean</text>
+    <path d="M460 388H560" stroke="#F0703F" stroke-width="3" stroke-dasharray="6 6"/>
+  </g>
+  <!-- rep counter -->
+  <g fill="#EDEAE3">
+    <text x="96" y="690" font-size="20" letter-spacing="2" opacity=".6">REPS</text>
+    <text x="96" y="742" font-size="56" font-weight="700" font-family="Consolas, monospace">07</text>
+    <text x="1104" y="742" text-anchor="end" font-size="20" letter-spacing="1" opacity=".6">RASPBERRY PI · OFFLINE</text>
+  </g>
+</svg>

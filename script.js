@@ -229,7 +229,7 @@
       ? pics.map((src, i) => `<div class="sheet s${i + 1}"><img src="${src}" alt="" loading="lazy" decoding="async"></div>`).join("")
       : `<div class="sheet s1"><div class="media-pattern">${svg(p.icon || ICON.image)}</div></div><div class="sheet s2 blank"></div><div class="sheet s3 blank"></div>`;
     return `
-      <a class="folder" href="${href(p)}" data-category="${p.category}" data-reveal>
+      <a class="folder${p.lead ? " is-lead" : ""}" href="${href(p)}" data-category="${p.category}" data-reveal>
         <div class="folder-back" aria-hidden="true"><span class="folder-tab fig">${figNo(p)}</span></div>
         <div class="folder-sheets" aria-hidden="true">${sheets}</div>
         <div class="folder-front">
@@ -265,7 +265,7 @@
     { name: "Embedded & FPGA", glyph: "VHDL",
       text: "State machines in VHDL on an Altera DE1, firmware for Arduino and ESP32 boards, and IoT devices built during an R&D internship.",
       tools: ["VHDL", "Altera DE1", "Arduino", "ESP32", "C / C++", "BLE"],
-      projects: ["crazy-machine", "linefollow", "aqm", "obstacle"] },
+      projects: ["adaptrehab", "crazy-machine", "linefollow", "aqm", "obstacle"] },
     { name: "Mechanical design", glyph: "CAD",
       text: "SolidWorks models, reverse-engineered industrial parts, 3D-printed mechanisms and pneumatic actuator selection.",
       tools: ["SolidWorks", "AutoCAD", "3D printing", "Pneumatics", "Mechanical calculations"],
@@ -273,7 +273,7 @@
     { name: "Software", glyph: "</>",
       text: "Python and C++ for tools, GUIs and algorithms, and Flutter for a BLE self-payment app.",
       tools: ["Python", "C++", "C", "MATLAB / Simulink", "Flutter", "Git"],
-      projects: ["avms", "ble", "linefollow"] }
+      projects: ["adaptrehab", "avms", "ble", "linefollow"] }
   ];
 
   function disciplineBody(d) {

@@ -298,6 +298,14 @@ button { font:inherit; color:inherit; }
   transition:border-color .3s var(--ease);
 }
 .folder:hover .folder-front { border-color:var(--accent); }
+/* Lead project: spans the grid; on wide screens the sheets sit beside the front panel */
+.folder.is-lead { grid-column:1 / -1; }
+@media (min-width: 861px) {
+  .folder.is-lead { padding-top:56px; min-height:clamp(380px, 34vw, 440px); }
+  .folder.is-lead .folder-front { flex:0 0 auto; width:50%; margin-top:auto; }
+  .folder.is-lead .folder-sheets { top:50%; left:55%; right:4%; height:auto; aspect-ratio:3 / 2; transform:translateY(-44%); }
+  .folder.is-lead .folder-title { font-size:clamp(1.6rem, 2.4vw, 2.1rem); }
+}
 .folder-title { font-family:var(--serif); font-weight:400; font-size:clamp(1.6rem, 2.4vw, 2rem); line-height:1.08; letter-spacing:-.01em; margin-bottom:10px; transition:color .2s; }
 .folder:hover .folder-title { color:var(--accent-ink); }
 .folder-front p { margin-bottom:16px; }

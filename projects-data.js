@@ -10,6 +10,75 @@
 
 const PROJECTS = {
 
+  "adaptrehab": {
+    category: "university",
+    order: 0.5,
+    featured: true,
+    summary: "Final-year research: a low-cost home rehab system on a Raspberry Pi that watches patients exercise, flags compensatory movements in real time and logs sessions for physiotherapist review.",
+    icon: '<circle cx="12" cy="4.5" r="2"/><path d="M12 6.5v6M12 12.5l-3.5 7.5M12 12.5l3.5 7.5M7 9.5l5-1.5 5 1.5"/>',
+    title: "AdaptRehab: Offline Edge-AI Home Rehabilitation",
+    type: "University · Final-Year Research (in progress)",
+    year: "2026",
+    tech: ["Python", "MediaPipe / BlazePose", "Raspberry Pi", "Machine learning", "GStreamer", "SolidWorks"],
+    repo: { label: "Research in progress" },
+    lead: true,
+    media: {
+      images: [
+        { src: "Projects/AdaptRehab/live-tracking.svg", alt: "Illustration of the live view: a pose skeleton doing shoulder abduction, with the shoulder angle, a trunk-lean flag and a rep counter", caption: "Live tracking (illustration)" },
+        { src: "Projects/AdaptRehab/results-chart.svg", alt: "Bar chart of baseline accuracy for seven exercises, from 74% for squat to 90% for shoulder flexion", caption: "Baseline accuracy per exercise" },
+        { src: "Projects/AdaptRehab/system-diagram.svg", alt: "System diagram: camera into a Raspberry Pi running pose estimation and a compensation classifier, with phone feedback and a clinician portal", caption: "System architecture" }
+      ]
+    },
+    body: `
+      <h4>Overview</h4>
+      <p>AdaptRehab is my solo final-year research project in Mechatronic Engineering at Curtin University (Colombo), supervised by Dr. Lakmini Malasinghe. It is a low-cost home rehabilitation system that runs on a Raspberry Pi with an ordinary RGB camera. It watches a patient exercise, flags compensatory movements in real time and records each session for physiotherapist review.</p>
+      <p>The project is at its midpoint. Models trained on public data, a live on-device demo and the enclosure design are done. Local data collection and full system integration are still ahead.</p>
+
+      <h4>Problem &amp; Approach</h4>
+      <p>Patients exercising at home often compensate without noticing, for example by leaning the trunk to lift an arm higher, and a physiotherapist is rarely there to correct it.</p>
+      <ul>
+        <li><strong>Sensing:</strong> BlazePose / MediaPipe turns camera frames into body landmarks and joint angles.</li>
+        <li><strong>Assessment:</strong> small, auditable classifiers and clear rules judge compensation one repetition at a time.</li>
+        <li><strong>Clinical control:</strong> the system informs; the physiotherapist makes every progression decision.</li>
+        <li><strong>Edge operation:</strong> analysis and feedback are designed to run on the device without internet.</li>
+      </ul>
+      <p>Target joints are the shoulder, knee, wrist and ankle. The aim is real-time compensation detection on edge hardware and a locally collected South Asian dataset, especially for the under-studied wrist and ankle.</p>
+
+      <h4>Results So Far</h4>
+      <p>Data pipelines for three public datasets (UI-PRMD, REHAB24-6, IntelliRehabDS) and a baseline model for each of seven exercises. Accuracy is subject-wise cross-validation, on people the model never trained on:</p>
+      <ul>
+        <li><strong>Shoulder abduction:</strong> 77%, running live on the Raspberry Pi</li>
+        <li><strong>Shoulder flexion:</strong> 90%</li>
+        <li><strong>Shoulder scaption:</strong> 81%</li>
+        <li><strong>Straight leg raise:</strong> 82%</li>
+        <li><strong>Sit-to-stand:</strong> 79%</li>
+        <li><strong>Inline lunge:</strong> 78%</li>
+        <li><strong>Squat:</strong> 74%</li>
+      </ul>
+      <p><em>Logistic regression on public data, not clinical validation. The exercises use different datasets, so the figures are not directly comparable.</em></p>
+      <p><strong>What the analysis taught me:</strong> a knee-collapse feature was partly measuring squat depth, so I replaced it with a signed, depth-independent measure. The squat model now judges compensation only and reports depth separately. Accuracy fell from 81% to 74%, but the model now measures what the project is actually about.</p>
+
+      <h4>Embedded &amp; Hardware</h4>
+      <ul>
+        <li>Pose estimation runs on the Raspberry Pi at about 10 fps (≈95 ms inference), with joint angles matching the laptop exactly on test poses.</li>
+        <li>The live shoulder abduction demo counts repetitions and flags trunk lean and elbow bend.</li>
+        <li>Calibrated the webcam and tested single-camera shoulder rotation: relative angles agreed within about 7° of reference lines in two valid trials. Absolute accuracy is not yet demonstrated.</li>
+        <li>Designed a 3D-printable enclosure and phone holder in SolidWorks.</li>
+        <li>Built a prototype clinician portal guided by IEC 62366-1 usability principles.</li>
+        <li>Prepared the ethics application for local data collection from healthy volunteers.</li>
+      </ul>
+
+      <h4>What Comes Next</h4>
+      <ol>
+        <li>Obtain ethics approval, then collect wrist and ankle data from healthy volunteers.</li>
+        <li>Train the wrist and ankle models.</li>
+        <li>Bring the remaining exercises into the live Raspberry Pi system.</li>
+        <li>Add on-screen phone feedback over the device's own Wi-Fi, and sync sessions to the clinician portal when internet is available.</li>
+        <li>Build the enclosure and evaluate the integrated system.</li>
+      </ol>
+    `
+  },
+
   "aqm": {
     category: "work",
     order: 1,
